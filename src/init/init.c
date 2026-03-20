@@ -6,7 +6,7 @@
 /*   By: caaubert <caaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 01:41:18 by caaubert          #+#    #+#             */
-/*   Updated: 2026/03/19 16:58:00 by caaubert         ###   ########.fr       */
+/*   Updated: 2026/03/20 14:43:46 by caaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void coders_init(t_data *data)
 	t_coder **all_coders;
 
 	i = 0;
-	all_coders = malloc((sizeof(t_coder *) * data->number_of_coders) + 1);
+	all_coders = malloc(sizeof(t_coder *) * (data->number_of_coders + 1));
 	while(i < data->number_of_coders)
 	{
 		all_coders[i] = malloc(sizeof(t_coder));

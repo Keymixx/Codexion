@@ -6,7 +6,7 @@
 /*   By: caaubert <caaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 21:26:11 by caaubert          #+#    #+#             */
-/*   Updated: 2026/03/19 16:57:06 by caaubert         ###   ########.fr       */
+/*   Updated: 2026/03/20 14:39:49 by caaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ typedef struct s_dongles
 	pthread_mutex_t dongle_mutex;
 	int				dongle_cooldown;
 	int				queue[2];
+	bool			init;
 }				t_dongles;
 
 typedef struct s_coder
@@ -90,7 +91,7 @@ t_data 			get_data(char *argv[]);
 void			run_startup(t_data *data);
 void 			coders_init(t_data *data);
 void			dongle_init(t_data *data);
-int				ft_usleep(size_t milliseconds);
+int				ft_usleep(size_t milliseconds, t_coder *coder);
 void 			ft_message(char *str, t_coder coder);
 size_t			get_current_time(void);
 void 			*work(void *arg);

@@ -6,7 +6,7 @@
 /*   By: caaubert <caaubert@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/15 23:47:46 by carl              #+#    #+#             */
-/*   Updated: 2026/03/19 17:10:12 by caaubert         ###   ########.fr       */
+/*   Updated: 2026/03/20 14:43:39 by caaubert         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@ void ft_message(char *str, t_coder coder)
 		pthread_cond_broadcast(coder.death_cond);
 	}
     if(*coder.all_alive != 0)
-    {
         printf("%ld %d %s\n",current_time ,coder.id, str);
-    }
     pthread_mutex_unlock(coder.death_mutex);
 }
